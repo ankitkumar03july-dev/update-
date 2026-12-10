@@ -39,22 +39,27 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const closeMenu = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 text-[#151719] shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[76px] max-w-[1536px] items-center justify-between gap-4 px-4 py-2 sm:min-h-[82px] sm:px-6 lg:px-8 xl:gap-6 2xl:px-10">
-        <a href="/" className="flex shrink-0 items-center gap-3" aria-label="AeroDrone Robotics home">
-          <img src={logo} alt="AeroDrone Robotics" className="h-11 w-auto" />
-          <span className="hidden border-l border-black/10 pl-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-black/45 md:block">Focus · Future</span>
+      <div className="mx-auto flex min-h-[68px] max-w-[1536px] items-center justify-between gap-3 px-4 py-2 sm:min-h-[76px] sm:px-6 lg:px-8 xl:gap-5 2xl:px-10">
+        <a href="/" onClick={closeMenu} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3" aria-label="AeroDrone Robotics home">
+          <img src={logo} alt="AeroDrone Robotics" className="h-10 w-auto sm:h-11" />
+          <span className="hidden border-l border-black/10 pl-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/45 lg:block">Focus · Future</span>
         </a>
 
-        <nav className="hidden items-center gap-1 2xl:flex">
+        <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
           {nav.map((item) => (
             <div key={item.label} className="group relative">
-              <a href={item.href} className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-3 text-[14px] font-semibold text-black/70 transition hover:bg-black/[0.04] hover:text-primary 2xl:px-3">
+              <a href={item.href} className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-3 text-[12px] font-semibold text-black/70 transition hover:bg-black/[0.04] hover:text-primary 2xl:px-2.5 2xl:text-[13px]">
                 {item.label}{item.children && <ChevronDown className="h-3.5 w-3.5 transition group-hover:rotate-180" />}
               </a>
               {item.children && (
-                <div className="invisible absolute left-0 top-full w-64 translate-y-2 rounded-xl border border-black/10 bg-white p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full z-50 w-60 translate-y-2 rounded-xl border border-black/10 bg-white p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                   {item.children.map(([label, href]) => (
                     <a key={label} href={href} className="block rounded-lg px-3 py-2.5 text-sm text-black/65 transition hover:bg-primary/10 hover:text-primary">{label}</a>
                   ))}
@@ -64,56 +69,49 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 2xl:flex">
-          <a href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-black/10 px-4 py-3 text-[14px] font-semibold leading-tight text-black/75 transition hover:border-primary hover:text-primary 2xl:px-5 2xl:text-[15px]">Talk to an Expert</a>
-          <a href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-4 py-3 text-[14px] font-bold text-white transition hover:brightness-110 2xl:gap-3 2xl:px-5 2xl:text-[15px]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <a href="/contact" className="inline-flex min-h-10 items-center justify-center rounded-xl border border-black/10 px-3 py-2 text-[12px] font-semibold leading-tight text-black/75 transition hover:border-primary hover:text-primary 2xl:px-4 2xl:text-[13px]">Talk to an Expert</a>
+          <a href="/contact" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-[12px] font-bold text-white transition hover:brightness-110 2xl:gap-3 2xl:px-4 2xl:text-[13px]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
 
-        <button onClick={() => setOpen(!open)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 text-black 2xl:hidden" aria-label="Toggle navigation">
+        <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-site-navigation" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 text-black xl:hidden" aria-label={open ? "Close navigation menu" : "Open navigation menu"}>
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
+
       {open && (
-        <div className="border-t border-black/10 bg-white 2xl:hidden">
-          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+        <div id="mobile-site-navigation" className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-black/10 bg-white xl:hidden">
+          <nav aria-label="Mobile navigation" className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
             {nav.map((item) => (
-              <div key={item.label} className="border-b border-white/5 last:border-0">
+              <div key={item.label} className="border-b border-black/5 last:border-0">
                 {item.children ? (
                   <>
-                    <button
-                      type="button"
-                      onClick={() => setServicesOpen((value) => !value)}
-                      aria-expanded={servicesOpen}
-                      className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-black/75"
-                    >
-                      {item.label}
-                      <ChevronDown className={`h-4 w-4 text-primary transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <a href={item.href} onClick={closeMenu} className="flex-1 py-3.5 text-left text-sm font-semibold text-black/75">{item.label}</a>
+                      <button type="button" onClick={() => setServicesOpen((value) => !value)} aria-expanded={servicesOpen} aria-label="Toggle service pages" className="flex h-10 w-10 items-center justify-center rounded-lg text-primary hover:bg-primary/5">
+                        <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
+                      </button>
+                    </div>
                     {servicesOpen && (
                       <div className="grid grid-cols-1 gap-1 pb-3 pl-3 sm:grid-cols-2">
                         {item.children.map(([label, href]) => (
-                          <a
-                            key={label}
-                            href={href}
-                            onClick={() => setOpen(false)}
-                            className="rounded-md py-2 text-sm text-black/55 transition hover:bg-primary/5 hover:text-primary"
-                          >
-                            {label}
-                          </a>
+                          <a key={label} href={href} onClick={closeMenu} className="rounded-md px-2 py-2 text-sm text-black/60 transition hover:bg-primary/5 hover:text-primary">{label}</a>
                         ))}
                       </div>
                     )}
                   </>
                 ) : (
-                  <a href={item.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-3.5 text-sm font-semibold text-black/75">
-                    {item.label}
-                    <ArrowRight className="h-4 w-4 text-primary" />
+                  <a href={item.href} onClick={closeMenu} className="flex min-h-12 items-center justify-between py-3 text-sm font-semibold text-black/75">
+                    {item.label}<ArrowRight className="h-4 w-4 text-primary" />
                   </a>
                 )}
               </div>
             ))}
-            <a href="/contact" onClick={() => setOpen(false)} className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold">Talk to Our Experts <ArrowRight className="h-4 w-4" /></a>
-          </div>
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <a href="/contact" onClick={closeMenu} className="flex min-h-11 items-center justify-center rounded-lg border border-black/10 px-4 py-3 text-sm font-semibold text-black/75">Talk to an Expert</a>
+              <a href="/contact" onClick={closeMenu} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+            </div>
+          </nav>
         </div>
       )}
     </header>
