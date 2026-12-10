@@ -90,10 +90,21 @@ function AboutPage() {
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 About AeroDrone Robotics
               </h2>
+              <nav aria-label="About page sections" className="-mx-1 mt-6 flex max-w-full gap-2 overflow-x-auto px-1 pb-2">
+                {tabs.map(([id, label]) => (
+                  <a
+                    key={id}
+                    href={`#about-${id}`}
+                    className="shrink-0 rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground transition hover:border-primary hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </nav>
             </div>
             <div className="grid items-start gap-10 lg:grid-cols-3">
               <div className="min-w-0 space-y-12 lg:col-span-2">
-                <section aria-labelledby="about-overview-heading">
+                <section id="about-overview" aria-labelledby="about-overview-heading" className="scroll-mt-28">
                   <h2 id="about-overview-heading" className="mb-5 font-display text-2xl font-bold text-foreground">Overview</h2>
                   <div className="space-y-4 text-muted-foreground">
                     <p>AeroDrone Robotics is one of India's emerging leaders in drone technology, defence UAV manufacturing, DGCA-approved drone pilot training and professional Drone-as-a-Service (DaaS). Headquartered in Gurugram, Haryana, we are committed to advancing India's aerial capabilities through indigenous innovation under the Make in India initiative.</p>
@@ -103,7 +114,7 @@ function AboutPage() {
                   </div>
                 </section>
 
-                <section aria-labelledby="about-vision-heading">
+                <section id="about-vision" aria-labelledby="about-vision-heading" className="scroll-mt-28">
                   <h2 id="about-vision-heading" className="mb-5 font-display text-2xl font-bold text-foreground">Vision &amp; Mission</h2>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -117,7 +128,7 @@ function AboutPage() {
                   </div>
                 </section>
 
-                <section aria-labelledby="about-values-heading">
+                <section id="about-values" aria-labelledby="about-values-heading" className="scroll-mt-28">
                   <h2 id="about-values-heading" className="mb-5 font-display text-2xl font-bold text-foreground">Core Values</h2>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {values.map((v) => (
@@ -129,7 +140,7 @@ function AboutPage() {
                   </div>
                 </section>
 
-                <section aria-labelledby="about-expertise-heading">
+                <section id="about-expertise" aria-labelledby="about-expertise-heading" className="scroll-mt-28">
                   <h2 id="about-expertise-heading" className="mb-5 font-display text-2xl font-bold text-foreground">Our Expertise</h2>
                   <p className="text-muted-foreground">Our vision extends far beyond manufacturing drones. We are building a complete ecosystem where innovation, engineering excellence, certified training and professional drone operations come together to shape the future of unmanned aviation in India.</p>
                   <div className="mt-7 grid gap-x-10 sm:grid-cols-2">
