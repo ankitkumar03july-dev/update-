@@ -29,13 +29,6 @@ function PlatformsPage() {
     <div className="min-h-screen">
       <Header />
       <main>
-        <section className="border-b border-border bg-hero-grid py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Our UAV Fleet</span>
-            <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold sm:text-5xl lg:text-6xl">UAV Platforms</h1>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">Explore AeroDrone Robotics platforms across high-altitude surveillance, tactical FPV, surveillance & defence and pilot-training categories.</p>
-          </div>
-        </section>
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
