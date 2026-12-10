@@ -142,3 +142,19 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Keep nested grid/flex content shrinkable on narrow displays. */
+@layer base {
+  main, header, footer, section, article, aside { min-width: 0; }
+  .grid > *, .flex > * { min-width: 0; }
+  pre, code { max-width: 100%; overflow-wrap: anywhere; }
+  button, a { touch-action: manipulation; }
+}
+
+/* Compact mobile spacing without changing the desktop visual hierarchy. */
+@media (max-width: 639px) {
+  h1 { max-width: 100%; font-size: clamp(2.1rem, 10vw, 3.25rem); }
+  h2 { max-width: 100%; }
+  section { scroll-margin-top: 5rem; }
+  video { max-height: 100%; }
+}
