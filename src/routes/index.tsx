@@ -26,6 +26,7 @@ const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Leadership", href: "/leadership" },
+  { label: "Our Platforms", href: "/platforms" },
   { label: "Services", href: "/manufacturing", children: [
     ["Drone Manufacturing", "/manufacturing"],
     ["Drone Training", "/training"],
@@ -152,7 +153,7 @@ function Hero() {
             <a href="/contact" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/8 px-6 py-3.5 text-sm font-semibold backdrop-blur-md transition hover:border-primary hover:text-primary">Talk to Our Experts</a>
           </div>
           <div className="mt-12 grid w-full max-w-7xl grid-cols-2 gap-x-5 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-4 sm:gap-x-6 lg:gap-x-8">
-            {[['INDIGENOUS R&D', 'Designed & engineered in India'], ['UAV SOLUTIONS', 'Built around the mission'], ['DGCA TRAINING', 'Professional pilot pathway'], ['END-TO-END', 'Design · Build · Train · Operate']].map(([k, v]) => <div key={k} className="min-w-0"><div className="whitespace-nowrap text-[10px] font-bold tracking-[0.14em] text-primary">{k}</div><div className="mt-1 whitespace-nowrap text-[11px] leading-5 text-white/55">{v}</div></div>)}
+            {[['INDIGENOUS R&D', 'Designed & engineered in India'], ['UAV SOLUTIONS', 'Built around the mission'], ['DGCA TRAINING', 'Professional pilot pathway'], ['END-TO-END', 'Design · Build · Train · Operate']].map(([k, v]) => <div key={k} className="min-w-0"><div className="whitespace-nowrap text-[10px] font-bold tracking-[0.14em] text-primary">{k}</div><div className="mt-1 whitespace-normal break-words text-[11px] leading-5 text-white/55">{v}</div></div>)}
           </div>
         </div>
       </div>
