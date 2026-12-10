@@ -26,7 +26,6 @@ const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Leadership", href: "/leadership" },
-  { label: "Our Platforms", href: "/platforms" },
   { label: "Services", href: "/manufacturing", children: [
     ["Drone Manufacturing", "/manufacturing"],
     ["Drone Training", "/training"],
